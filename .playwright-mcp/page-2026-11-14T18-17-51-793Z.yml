@@ -1,0 +1,364 @@
+- generic [active] [ref=e1]:
+  - region "admob.google.com uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic." [ref=e2]:
+    - paragraph [ref=e3]:
+      - text: admob.google.com uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic.
+      - link "Learn more about how Google uses cookies. Opens in a new tab." [ref=e4] [cursor=pointer]:
+        - /url: https://policies.google.com/technologies/cookies?hl=en
+        - text: Learn more
+    - button "OK, got it" [ref=e5] [cursor=pointer]
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - link "Google" [ref=e10] [cursor=pointer]:
+        - /url: /home/
+      - link "AdMob" [ref=e14] [cursor=pointer]:
+        - /url: /home/
+      - link "Skip to Content" [ref=e15] [cursor=pointer]:
+        - /url: "#jump-content"
+    - generic [ref=e17]:
+      - navigation [ref=e18]:
+        - list [ref=e19]:
+          - listitem [level=1] [ref=e20]:
+            - link "Mediation" [ref=e21] [cursor=pointer]:
+              - /url: /home/admob-advantage/
+          - listitem [level=1] [ref=e22]:
+            - link "Bidding" [ref=e23] [cursor=pointer]:
+              - /url: /home/bidding/what-is-bidding/
+          - listitem [level=1] [ref=e24]:
+            - link "Get Started" [ref=e25] [cursor=pointer]:
+              - /url: /home/get-started/
+          - listitem [level=1] [ref=e26]:
+            - link "Resources" [ref=e27] [cursor=pointer]:
+              - /url: /home/resources/
+          - listitem [level=1] [ref=e28]:
+            - link "Blog" [ref=e29] [cursor=pointer]:
+              - /url: https://www.blog.google/products/admob/
+      - generic [ref=e31]:
+        - generic [ref=e32]: Search this site
+        - textbox "Search" [ref=e33]
+    - list [ref=e38]:
+      - listitem [ref=e39]:
+        - link "sign in" [ref=e40] [cursor=pointer]:
+          - /url: https://apps.admob.com/
+          - text: Sign in
+      - listitem [ref=e41]:
+        - link "sign up" [ref=e42] [cursor=pointer]:
+          - /url: https://apps.admob.com/signup/
+          - text: Sign up
+  - main [ref=e43]:
+    - generic [ref=e47]:
+      - generic [ref=e48]:
+        - heading "Earn more revenue with your apps." [level=1] [ref=e49]
+        - paragraph [ref=e51]: You work hard on your app. AdMob makes earning revenue easy with in-app ads, actionable insights, and powerful, easy-to-use tools that grow your app business.
+        - link "get started" [ref=e53] [cursor=pointer]:
+          - /url: https://apps.admob.com/signup/
+          - text: Get started
+        - paragraph [ref=e55]: Need a consultation?
+        - link "contact us." [ref=e57] [cursor=pointer]:
+          - /url: /home/request-consult/
+          - text: Contact us.
+      - img "Earn more revenue with your apps." [ref=e61]
+    - generic [ref=e62]:
+      - heading "Experience AdMob Mediation" [level=2] [ref=e67]
+      - generic [ref=e68]:
+        - generic [ref=e71]:
+          - list [ref=e72]:
+            - listitem [ref=e73]:
+              - img "light-bulb icon" [ref=e76]
+              - heading "Smarter tech, more revenue" [level=3] [ref=e79]
+              - paragraph [ref=e81]: As one of the largest global ad networks, the AdMob Network can fill your ad requests from anywhere in the world. Maximize the value of every impression across all your networks with the most advanced monetization technology.
+            - listitem [ref=e82]:
+              - img "rising-rate icon" [ref=e85]
+              - heading "High-performing ad formats" [level=3] [ref=e88]
+              - paragraph [ref=e90]: Engage and retain your users with our innovative ad formats. Customize the user experience and earn more revenue by integrating native, rewarded, banner, video, and interstitial ads seamlessly into your app.
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - img "bar-graph icon" [ref=e95]
+              - heading "Actionable analytics" [level=3] [ref=e98]
+              - paragraph [ref=e100]: Make smarter decisions to grow mobile app earnings and improve customer experience. AdMob’s robust reporting and measurement features deliver deeper insights into how your users are interacting with your mobile app and ads. Gain even richer insights by directly integrating Google Analytics for Firebase with AdMob.
+            - listitem [ref=e101]:
+              - img "wrench icon" [ref=e104]
+              - heading "Automated tools" [level=3] [ref=e108]
+              - paragraph [ref=e110]: Streamline your day-to-day mediation tasks with our automated tools. Easy to set up and integrate, our tools offer everything from state-of-the-art brand safety controls to advanced monetization technology with mediation and bidding.
+        - link "learn more" [ref=e112] [cursor=pointer]:
+          - /url: /home/admob-advantage/
+          - text: Learn more
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - heading "Get higher revenue for impressions with bidding" [level=3] [ref=e119]
+        - generic [ref=e120]:
+          - paragraph [ref=e121]: Bidding allows your ad sources to bid on each impression in real time. Since all participating networks compete at the same priority, the winner of any impression is the highest-paying bid.
+          - paragraph [ref=e122]:
+            - link "Learn about AdMob bidding" [ref=e123] [cursor=pointer]:
+              - /url: home/bidding/what-is-bidding/
+      - img "Get higher revenue for impressions with bidding" [ref=e128]
+    - generic [ref=e130]:
+      - paragraph [ref=e131]: Drive revenue
+      - heading "See how much you could earn from AdMob" [level=2] [ref=e133]
+      - generic [ref=e134]:
+        - paragraph [ref=e135]: To view your potential earnings, select a region and category for your app’s users.
+        - generic [ref=e136]:
+          - button "Select a region" [ref=e139] [cursor=pointer]
+          - button "Select a device" [ref=e142] [cursor=pointer]
+          - button "Select a category" [ref=e145] [cursor=pointer]
+        - button "Calculate" [disabled] [ref=e146]
+    - generic [ref=e151]:
+      - heading "AdMob for every app." [level=2] [ref=e152]
+      - paragraph [ref=e154]: Wherever you are, whatever your app can do, AdMob can help you grow lasting revenue.
+    - generic [ref=e160]:
+      - generic [ref=e161]: Are you a game developer?
+      - link "check out admob for games." [ref=e162] [cursor=pointer]:
+        - /url: /home/games
+        - text: Check out AdMob for Games.
+    - generic [ref=e163]:
+      - img "AdMob for every app." [ref=e170]
+      - generic [ref=e175]:
+        - button "button"
+        - list [ref=e176]:
+          - listitem [ref=e177]:
+            - button [ref=e178] [cursor=pointer]:
+              - heading "Everywhere" [level=3] [ref=e179]
+            - paragraph [ref=e183]: AdMob helps translate your hard work into earnings from around the world with features like multiple currency support, country-level mediation, and high fill rates.
+          - listitem [ref=e184]:
+            - button [ref=e185] [cursor=pointer]:
+              - heading "Every size" [level=3] [ref=e186]
+            - paragraph [ref=e190]: Whether you’re just starting out or you’re well on your way, AdMob can help your business grow with features like mediation groups, in-house campaigns, and direct deal support that scale to your needs.
+          - listitem [ref=e191]:
+            - button [ref=e192] [cursor=pointer]:
+              - heading "Every category" [level=3] [ref=e193]
+            - paragraph [ref=e197]:
+              - text: We know one size doesn’t fit all. That’s why we cater to every app category, from
+              - link [ref=e198] [cursor=pointer]:
+                - /url: ../../../../../../../home/games/
+                - text: Games
+              - text: to Utilities, with ad formats to fit your unique needs.
+              - link [ref=e199] [cursor=pointer]:
+                - /url: ../../../../../../../home/request-consult/
+                - text: Talk to an expert
+              - text: for your personal consultation.
+    - generic [ref=e200]:
+      - heading "AdMob by the numbers." [level=2] [ref=e205]
+      - list [ref=e209]:
+        - listitem [ref=e210]:
+          - generic [ref=e211]:
+            - generic [ref=e212]: 81%
+            - paragraph [ref=e214]: of the Android top 1000 use AdMob.
+        - listitem [ref=e215]:
+          - generic [ref=e216]:
+            - generic [ref=e217]: 97%
+            - paragraph [ref=e219]: of AdAge 100 world's largest advertisers buy ads on AdMob.
+        - listitem [ref=e220]:
+          - generic [ref=e221]:
+            - generic [ref=e222]: 1 million +
+            - paragraph [ref=e224]: apps use AdMob.
+        - listitem [ref=e225]:
+          - generic [ref=e226]:
+            - generic [ref=e227]: 1 million +
+            - paragraph [ref=e229]: Google advertisers are on AdMob.
+    - generic [ref=e234]:
+      - heading "AdMob is able to provide advertiser demand in more than 200 countries for us. We have seen really competitive, consistently high CPMs from AdMob across a variety of formats — from text interstitials to rich media and video." [level=3] [ref=e235]
+      - paragraph [ref=e236]:
+        - generic [ref=e237]: Mike Evans
+        - text: ", VP, Digital Marketing, SEGA Networks"
+    - generic [ref=e239]:
+      - generic [ref=e243]:
+        - heading "Getting Started is easy." [level=3] [ref=e244]
+        - generic [ref=e245]: Sign up for AdMob and get more from your app today.
+        - link "sign up" [ref=e249] [cursor=pointer]:
+          - /url: https://apps.admob.com/signup/
+          - text: Sign up
+        - paragraph [ref=e251]: Need a consultation?
+        - link "contact us." [ref=e253] [cursor=pointer]:
+          - /url: /home/request-consult/
+          - text: Contact us.
+      - img "Getting Started is easy." [ref=e258]
+    - generic [ref=e261]:
+      - heading "Featured resources" [level=2] [ref=e266]
+      - list [ref=e269]:
+        - listitem [ref=e270]:
+          - 'link "Rewarded ads: a win for users, developers, and advertisers Guide Rewarded ads: a win for users, developers, and advertisers" [ref=e271] [cursor=pointer]':
+            - /url: /home/resources/rewarded-ads-win-for-everyone/
+            - 'img "Rewarded ads: a win for users, developers, and advertisers" [ref=e273]'
+            - generic [ref=e274]:
+              - generic [ref=e275]: Guide
+              - 'heading "Rewarded ads: a win for users, developers, and advertisers" [level=3] [ref=e276]'
+              - list [ref=e277]:
+                - listitem
+        - listitem [ref=e280]:
+          - link "How developers can maximize app revenue with AdMob mediation Guide How developers can maximize app revenue with AdMob mediation" [ref=e281] [cursor=pointer]:
+            - /url: /home/resources/optimize-revenue-with-ad-mediation/
+            - img "How developers can maximize app revenue with AdMob mediation" [ref=e283]
+            - generic [ref=e284]:
+              - generic [ref=e285]: Guide
+              - heading "How developers can maximize app revenue with AdMob mediation" [level=3] [ref=e286]
+              - list [ref=e287]:
+                - listitem
+        - listitem [ref=e290]:
+          - 'link "Mobile ads: the key to monetizing gaming apps Guide Mobile ads: the key to monetizing gaming apps" [ref=e291] [cursor=pointer]':
+            - /url: /home/resources/monetize-mobile-game-with-ads/
+            - 'img "Mobile ads: the key to monetizing gaming apps" [ref=e293]'
+            - generic [ref=e294]:
+              - generic [ref=e295]: Guide
+              - 'heading "Mobile ads: the key to monetizing gaming apps" [level=3] [ref=e296]'
+              - list [ref=e297]:
+                - listitem
+      - link "see more" [ref=e301] [cursor=pointer]:
+        - /url: /home/resources/
+        - text: See more
+  - paragraph [ref=e304]: Some features are in beta and are not yet available to all publishers.
+  - contentinfo [ref=e305]:
+    - generic [ref=e308]:
+      - paragraph [ref=e309]: Follow us
+      - list [ref=e310]:
+        - listitem [ref=e311]:
+          - link "Share to Twitter" [ref=e312] [cursor=pointer]:
+            - /url: https://x.com/gforpublishers?s=11&t=Fq0k82NtKzZ9YGK2OM_mnw
+        - listitem [ref=e315]:
+          - link "Share to YouTube" [ref=e316] [cursor=pointer]:
+            - /url: https://www.youtube.com/admob
+        - listitem [ref=e319]:
+          - link "Share to LinkedIn" [ref=e320] [cursor=pointer]:
+            - /url: https://www.linkedin.com/showcase/google-for-publishers
+        - listitem [ref=e323]:
+          - link "Share to Facebook" [ref=e324] [cursor=pointer]:
+            - /url: https://www.facebook.com/GoogleforPublishers
+    - navigation [ref=e327]:
+      - generic [ref=e329]:
+        - generic [ref=e330]:
+          - heading "About Google AdMob" [level=3] [ref=e331]
+          - list [ref=e333]:
+            - listitem [ref=e334]:
+              - link "overview" [ref=e335] [cursor=pointer]:
+                - /url: /home/
+                - text: Overview
+            - listitem [ref=e336]:
+              - link "admob advantage" [ref=e337] [cursor=pointer]:
+                - /url: /home/admob-advantage/
+                - text: AdMob Advantage
+            - listitem [ref=e338]:
+              - link "admob for games" [ref=e339] [cursor=pointer]:
+                - /url: /home/games/
+                - text: AdMob for Games
+            - listitem [ref=e340]:
+              - link "bidding" [ref=e341] [cursor=pointer]:
+                - /url: /home/bidding/what-is-bidding/
+                - text: Bidding
+            - listitem [ref=e342]:
+              - link "get started" [ref=e343] [cursor=pointer]:
+                - /url: /home/get-started/
+                - text: Get Started
+            - listitem [ref=e344]:
+              - link "resources" [ref=e345] [cursor=pointer]:
+                - /url: /home/resources/
+                - text: Resources
+            - listitem [ref=e346]:
+              - link "request a consultation" [ref=e347] [cursor=pointer]:
+                - /url: /home/request-consult/
+                - text: Request a consultation
+        - generic [ref=e348]:
+          - heading "Learning & support" [level=3] [ref=e349]
+          - list [ref=e351]:
+            - listitem [ref=e352]:
+              - link "blog" [ref=e353] [cursor=pointer]:
+                - /url: https://www.blog.google/products/admob/?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: Blog
+            - listitem [ref=e354]:
+              - link "forum" [ref=e355] [cursor=pointer]:
+                - /url: https://groups.google.com/forum/#!forum/google-admob-ads-sdk
+                - text: Forum
+            - listitem [ref=e356]:
+              - link "youtube" [ref=e357] [cursor=pointer]:
+                - /url: https://www.youtube.com/admob?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: YouTube
+            - listitem [ref=e358]:
+              - link "sdk" [ref=e359] [cursor=pointer]:
+                - /url: https://developers.google.com/admob/?hl=en#apps
+                - text: SDK
+            - listitem [ref=e360]:
+              - link "support" [ref=e361] [cursor=pointer]:
+                - /url: https://support.google.com/admob/
+                - text: Support
+        - generic [ref=e362]:
+          - heading "Developers & partners" [level=3] [ref=e363]
+          - list [ref=e365]:
+            - listitem [ref=e366]:
+              - link "google developers" [ref=e367] [cursor=pointer]:
+                - /url: https://developers.google.com/?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: Google Developers
+            - listitem [ref=e368]:
+              - link "certified publishing partners" [ref=e369] [cursor=pointer]:
+                - /url: https://www.google.com/ads/publisher/partners/find-a-partner/?utm_source=admob&utm_medium=website&utm_campaign=footer3
+                - text: Certified Publishing Partners
+        - generic [ref=e370]:
+          - heading "Related products" [level=3] [ref=e371]
+          - list [ref=e373]:
+            - listitem [ref=e374]:
+              - link "firebase" [ref=e375] [cursor=pointer]:
+                - /url: https://firebase.google.com/
+                - text: Firebase
+            - listitem [ref=e376]:
+              - link "google ads" [ref=e377] [cursor=pointer]:
+                - /url: https://ads.google.com/home/campaigns/app-ads/
+                - text: Google Ads
+            - listitem [ref=e378]:
+              - link "google ad manager" [ref=e379] [cursor=pointer]:
+                - /url: https://admanager.google.com/home/?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: Google Ad Manager
+            - listitem [ref=e380]:
+              - link "google adsense" [ref=e381] [cursor=pointer]:
+                - /url: https://adsense.google.com/start/?subid=ww-en-et-ads-ot-a-amob_site!o3&utm_source=internal&utm_medium=et&utm_campaign=amob_site
+                - text: Google AdSense
+        - generic [ref=e382]:
+          - heading "More from Google" [level=3] [ref=e383]
+          - list [ref=e385]:
+            - listitem [ref=e386]:
+              - link "think with google" [ref=e387] [cursor=pointer]:
+                - /url: https://www.thinkwithgoogle.com/?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: Think with Google
+            - listitem [ref=e388]:
+              - link "business solutions" [ref=e389] [cursor=pointer]:
+                - /url: https://www.google.com/services/?utm_source=admob.google.com&utm_medium=et&utm_campaign=admob.google.com%2Fhome%2F
+                - text: Business Solutions
+    - generic [ref=e390]:
+      - link "Google" [ref=e392] [cursor=pointer]:
+        - /url: https://www.google.com/
+      - list [ref=e395]:
+        - listitem [ref=e396]:
+          - link "privacy" [ref=e397] [cursor=pointer]:
+            - /url: https://www.google.com/intl/en/policies/privacy/
+            - text: Privacy
+        - listitem [ref=e398]:
+          - link "terms" [ref=e399] [cursor=pointer]:
+            - /url: https://www.google.com/intl/en/policies/terms/
+            - text: Terms
+        - listitem [ref=e400]:
+          - link "about google" [ref=e401] [cursor=pointer]:
+            - /url: https://about.google/intl/en/
+            - text: About Google
+        - listitem [ref=e402]:
+          - link "google products" [ref=e403] [cursor=pointer]:
+            - /url: https://about.google/intl/en/products/
+            - text: Google Products
+      - list [ref=e404]:
+        - listitem [ref=e405]:
+          - link "Help" [ref=e406] [cursor=pointer]:
+            - /url: https://support.google.com/
+        - listitem [ref=e409]:
+          - generic [ref=e410]: Change language or region
+          - combobox "Change language or region" [ref=e411]:
+            - option "Deutsch"
+            - option "English" [selected]
+            - option "Español (Latinoamérica)"
+            - option "Français"
+            - option "Indonesia"
+            - option "Italiano"
+            - option "Português (Brasil)"
+            - option "Tiếng Việt"
+            - option "Türkçe"
+            - option "Русский"
+            - option "اردو"
+            - option "العربية"
+            - option "ไทย"
+            - option "中文 (简体, 中国)"
+            - option "中文 (繁體)"
+            - option "日本語"
+            - option "한국어"
