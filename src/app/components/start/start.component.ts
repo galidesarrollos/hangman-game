@@ -12,7 +12,7 @@ import { AdmobService } from 'src/app/services/admob.service';
 import { StatsService } from 'src/app/services/stats.service';
 import { openSettingsModal } from 'src/app/services/settings-modal';
 import { AppFooterComponent } from '../app-footer/app-footer.component';
-import { WebAdComponent } from '../web-ad/web-ad.component';
+import links from '../../config/platform-links.json';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -23,8 +23,7 @@ import { environment } from 'src/environments/environment';
   imports: [
     CommonModule,
     IonicModule,
-    AppFooterComponent,
-    WebAdComponent
+    AppFooterComponent
   ]
 })
 export class StartComponent implements ViewWillEnter, ViewWillLeave {
@@ -36,6 +35,7 @@ export class StartComponent implements ViewWillEnter, ViewWillLeave {
   readonly admobService = inject(AdmobService);
   readonly platform = inject(Platform);
   readonly adTestMode = environment.adTestMode;
+  readonly platformLinks = links;
   private readonly statsService = inject(StatsService);
 
   timeTrialAvailable = true;

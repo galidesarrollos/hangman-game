@@ -5,11 +5,8 @@
   margin: 12px 0;
 }
 
-.web-game-guide {
-  max-width: 42rem;
-  margin: 2rem auto 0;
-  line-height: 1.6;
-}
-
-.web-game-guide h2 { color: #fff; }
-.web-game-guide a { color: #b5f566; text-decoration: underline; text-underline-offset: .2em; }
+.play-on-web { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0; padding: 18px; border: 1px solid #3d4665; border-radius: 14px; background: #1a1e32; }
+.play-on-web h2 { margin: 0 0 6px; color: #e9ecfa; font-size: 1rem; }
+.play-on-web p { max-width: 400px; margin: 0; color: #a8b1c8; font-size: .82rem; }
+.play-on-web a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid #65734f; color: #b5f566; font-size: .85rem; font-weight: 750; text-decoration: none; }
+.play-on-web a:focus-visible { outline: 2px solid #b5f566; outline-offset: 4px; }
