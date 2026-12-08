@@ -38,6 +38,11 @@ app-web-home { display: block; overflow-y: auto; background: #101322; }
 .theme-links a { min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 1px solid #414d67; background: #20243b; color: #fff; text-decoration: none; }
 .strategy-preview > div { max-width: 780px; border-left: 3px solid #b5f566; padding-left: 24px; }
 .download-section { padding-bottom: 44px; }
+.store-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.store-badge { display: inline-flex; align-items: center; justify-content: center; width: 164px; height: 64px; }
+.store-badge img { display: block; width: auto; height: 48px; }
+// Match the 48px visible badge height, accounting for Google Play's transparent padding.
+.store-badge.google-play img { height: 62.5px; }
 .site-footer { border-top: 1px solid #303950; display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 24px 0 40px; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 12px; background: #101322; z-index: 20; }
 .skip-link:focus { top: 8px; }
