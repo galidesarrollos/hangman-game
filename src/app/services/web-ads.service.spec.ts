@@ -11,12 +11,15 @@ describe('WebAdsService', () => {
   let adWindow: { adsbygoogle?: unknown[]; googlefc?: { callbackQueue: Record<string, () => void>[]; showRevocationMessage?: jasmine.Spy } };
   let previousSlot: string;
   let previousProduction: boolean;
+  let previousEnabled: boolean;
 
   beforeEach(() => {
     head = document.createElement('head');
     adWindow = {};
     previousSlot = WEB_ADS_CONFIG.slots.home;
     previousProduction = environment.production;
+    previousEnabled = WEB_ADS_CONFIG.enabled;
+    WEB_ADS_CONFIG.enabled = true;
     environment.production = true;
     TestBed.configureTestingModule({ providers: [{ provide: DOCUMENT, useValue: {
       location: { hostname: 'localhost' },
@@ -31,12 +34,22 @@ describe('WebAdsService', () => {
   afterEach(() => {
     WEB_ADS_CONFIG.slots.home = previousSlot;
     environment.production = previousProduction;
+    WEB_ADS_CONFIG.enabled = previousEnabled;
   });
 
   it('does not load ads on localhost', () => {
     service.initialize();
     expect(head.childElementCount).toBe(0);
     expect(service.slot('home')).toBe('');
+  });
+
+  it('does not load scripts or request slots while web advertising is suspended', () => {
+    TestBed.inject(DOCUMENT).location.hostname = WEB_ADS_CONFIG.hosts[0];
+    WEB_ADS_CONFIG.enabled = false;
+    service.initialize();
+    expect(service.enabled).toBeFalse();
+    expect(service.slot('home')).toBe('');
+    expect(head.childElementCount).toBe(0);
   });
 
   it('does not load AdSense in native apps', () => {

@@ -19,7 +19,7 @@ export class WebAdsService {
   readonly client = WEB_ADS_CONFIG.client;
 
   get enabled(): boolean {
-    return environment.production && !environment.adTestMode && !Capacitor.isNativePlatform() &&
+    return WEB_ADS_CONFIG.enabled && environment.production && !environment.adTestMode && !Capacitor.isNativePlatform() &&
       WEB_ADS_CONFIG.hosts.includes(this.document.location.hostname);
   }
 
