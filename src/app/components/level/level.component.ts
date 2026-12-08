@@ -54,11 +54,8 @@ export class LevelComponent  implements OnInit {
     if (this.startingGame) return;
     this.startingGame = true;
     try {
-      await this.admobService.showInterstitial();
-    } catch (error) {
-      console.warn('No se ha podido mostrar el anuncio intersticial:', error);
-    } finally {
       await this.router.navigate(['/game', this.tematica, nivel]);
+    } finally {
       this.startingGame = false;
     }
   }

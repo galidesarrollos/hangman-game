@@ -13,6 +13,7 @@ describe('LevelComponent', () => {
 
   beforeEach(async () => {
     router.navigate.calls.reset();
+    router.navigate.and.resolveTo(true);
     admob.showBannerBottomCenter.calls.reset();
     admob.showInterstitial.calls.reset();
     admob.showInterstitial.and.resolveTo();
@@ -46,10 +47,10 @@ describe('LevelComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 
-  it('shows an interstitial before starting the selected level', async () => {
+  it('starts the selected level without showing an interstitial', async () => {
     await fixture.componentInstance.iniciarJuego('facil');
 
-    expect(admob.showInterstitial).toHaveBeenCalledTimes(1);
+    expect(admob.showInterstitial).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/game', 'animales', 'facil']);
   });
 });
