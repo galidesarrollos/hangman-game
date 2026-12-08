@@ -39,7 +39,7 @@ function documentHtml({ title, description, path, body, verification = '', noind
 </head>
 <body class="web-document">${body}</body>
 </html>
-`;
+`.replace(/[\t ]+$/gm, '');
 }
 
 function articleBody(content) {

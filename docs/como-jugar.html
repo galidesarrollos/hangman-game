@@ -1,49 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reglas del ahorcado en español, ejemplo de una partida y explicación de la dificultad y el modo contrarreloj.">
-  <title>Cómo jugar al ahorcado | El Juego del Ahorcado</title>
-  <link rel="icon" type="image/svg+xml" href="assets/icon/favicon.svg">
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101322; color: #e9ecfa; }
-    body { margin: 0; }
-    main { max-width: 42rem; margin: auto; padding: 2rem 1.25rem 3rem; line-height: 1.65; }
-    h1, h2 { color: #fff; line-height: 1.2; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 1.4rem 0 0.75rem; }
-    h2 { margin: 2rem 0 0.6rem; }
-    a { color: #b5f566; text-underline-offset: 0.2em; }
-    code { white-space: nowrap; color: #b5f566; }
-    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #3d4665; }
-  </style>
+  <meta name="color-scheme" content="dark">
+  <title>Cómo jugar al ahorcado: reglas y ejemplo | El Ahorcado</title>
+  <meta name="description" content="Reglas del ahorcado en español: siete errores, tildes y Ñ, puntuación, un ejemplo resuelto y cómo funciona el modo contrarreloj.">
+  <link rel="canonical" href="https://elahorcadojuego.com/como-jugar.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon/favicon.svg">
+  <link rel="stylesheet" href="/web-site.css">
+
 </head>
-<body>
-  <main>
-    <a href="./">← Volver al juego</a>
-    <h1>Cómo jugar al ahorcado</h1>
-    <p>Tu objetivo es descubrir la palabra oculta letra a letra. Al empezar ves una raya por cada letra. La temática acota las posibilidades antes de que hagas tu primera jugada.</p>
+<body class="web-document"><div class="web-site">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header"><a class="site-brand" href="/"><span aria-hidden="true">A</span> El Ahorcado</a>
+      <nav aria-label="Navegación principal"><a href="/tematicas/">Jugar</a><a href="/como-jugar.html">Reglas</a><a href="/estrategias.html">Estrategias</a><a href="/sobre-el-juego.html">El proyecto</a></nav>
+    </header>
+    <main id="contenido" class="article-content"><p class="site-kicker">REGLAS Y EJEMPLO</p>
+<h1>Cómo jugar al ahorcado</h1>
+<p>El objetivo es descubrir una palabra oculta en español. Al empezar, cada casilla representa una letra. No tienes que escribir la solución completa: elige letras en el teclado y utiliza lo que aparece en el tablero para decidir la siguiente jugada.</p>
 
-    <h2>Reglas de la partida</h2>
-    <ol>
-      <li>Elige una temática y un nivel de dificultad.</li>
-      <li>Selecciona una letra. Si está en la palabra, se muestran todas sus apariciones.</li>
-      <li>Si la letra no aparece, sumas un error y se dibuja una parte de la figura.</li>
-      <li>Ganas al descubrir todas las letras. Al séptimo error la partida termina y se revela la palabra.</li>
-    </ol>
+<h2>Una partida, paso a paso</h2>
+<ol>
+  <li><strong>Elige una temática.</strong> Animales, ciencia, comida, deportes, general, infantil, naturaleza o tecnología. Ese contexto te ayuda a reducir las posibilidades desde el principio.</li>
+  <li><strong>Escoge la dificultad.</strong> Fácil, normal y avanzado utilizan grupos distintos de palabras. El número de errores permitidos no cambia: en los tres niveles la partida acaba con el séptimo error.</li>
+  <li><strong>Pulsa una letra.</strong> Si aparece en la palabra, se descubren todas sus posiciones. Una A puede revelar varias casillas a la vez. Si no está, pierdes un intento y se añade una parte a la figura.</li>
+  <li><strong>Revisa el patrón.</strong> Combina las posiciones descubiertas con la longitud y la temática. Una palabra candidata tiene que respetar todas las letras visibles y no puede contener una letra que ya haya fallado.</li>
+  <li><strong>Resuelve o aprende la solución.</strong> Ganas al descubrir todas las letras. Si llegas a siete errores, se revela la palabra. Las partidas por temáticas no tienen cronómetro.</li>
+</ol>
 
-    <h2>Ejemplo con una palabra de animales</h2>
-    <p>Imagina que la palabra oculta es <strong>GORILA</strong>. Ves seis rayas al empezar. Si pruebas la A, el tablero muestra <code>_ _ _ _ _ A</code>. La O descubre otra posición y queda <code>_ O _ _ _ A</code>. La S no está en la palabra, así que consume un intento. Con la G y la R ya tienes <code>G O R _ _ A</code>. La I y la L completan la partida.</p>
-    <p>Cuando tengas varias letras colocadas, piensa en palabras de la temática que encajen en todas las posiciones. Si dudas entre dos, prueba una letra que solo aparezca en una de ellas.</p>
+<h2>Ejemplo: una palabra de animales</h2>
+<p>Imagina que la palabra es <strong>GORILA</strong>. El tablero empieza con seis casillas: <code>_ _ _ _ _ _</code>.</p>
+<ol>
+  <li>Pruebas la A: aparece <code>_ _ _ _ _ A</code>. No pierdes ningún intento.</li>
+  <li>La O muestra <code>_ O _ _ _ A</code>.</li>
+  <li>Pruebas la S y falla. El patrón no cambia y te quedan seis intentos.</li>
+  <li>La G y la R dejan <code>G O R _ _ A</code>. La temática y esas posiciones te permiten plantear GORILA.</li>
+  <li>La I y la L completan la palabra. Como has cometido un error, quedan seis intentos y esta victoria añade 60 puntos.</li>
+</ol>
+<p>La palabra del ejemplo se conoce de antemano para explicar las reglas. Durante una partida real tendrás que deducirla. En nuestra <a href="/estrategias.html">guía de estrategia</a> puedes practicar cómo elegir entre varias posibilidades.</p>
 
-    <h2>Temáticas y niveles</h2>
-    <p>Puedes escoger entre Deportes, Ciencia, Infantil, General, Animales, Comida, Naturaleza y Tecnología. Si acabas de empezar, prueba una categoría que conozcas en nivel fácil. En normal encontrarás vocabulario habitual y en avanzado aparecerán palabras menos comunes.</p>
+<h2>Tildes, diéresis y la letra Ñ</h2>
+<p>El teclado utiliza las vocales sin tilde. Al pulsar A también descubres las Á de la palabra; lo mismo ocurre con las demás vocales. La U descubre tanto Ú como Ü. El tablero conserva la escritura original cuando revela las letras.</p>
+<p>La Ñ sí es una letra independiente: pulsar N no descubre una Ñ. Por ejemplo, en NIÑO la N y la Ñ ocupan casillas distintas y se juegan por separado. Las letras utilizadas quedan deshabilitadas y no puedes gastar otro intento pulsando de nuevo la misma.</p>
 
-    <h2>Modo contrarreloj</h2>
-    <p>En el modo contrarreloj encadenas cinco niveles. Tienes 90 segundos en el primero, luego 60, 45 y 30, y en el último solo 20. Resuelve cada palabra antes de agotar su tiempo o alcanzar siete errores para pasar al siguiente nivel.</p>
-    <p><a href="./">Elige cómo empezar tu partida</a></p>
+<h2>Puntuación, racha y estadísticas</h2>
+<p>Cada victoria suma <strong>10 puntos por intento restante</strong>. Si ganas sin cometer errores, añades 70 puntos. Con tres errores, quedan cuatro intentos y añades 40 puntos. Una derrota no añade puntos y reinicia la racha de victorias consecutivas.</p>
+<p>La puntuación de las partidas se acumula durante la sesión de juego. Las estadísticas de partidas jugadas, victorias, derrotas y mejor racha se guardan localmente. Cambiar de navegador, usar la app o borrar los datos no conserva un progreso común: no hay cuenta ni sincronización.</p>
 
-    <footer><a href="politica-privacidad.html">Política de privacidad</a></footer>
-  </main>
-</body>
+<h2>El modo contrarreloj</h2>
+<p>Este modo encadena cinco palabras. Cada nivel tiene su propio límite: <strong>90, 60, 45, 30 y 20 segundos</strong>. El tiempo sobrante no se añade al siguiente nivel. El recorrido pasa por general, animales, comida, naturaleza y tecnología; los dos primeros niveles usan dificultad fácil, los dos siguientes normal y el último avanzado.</p>
+<p>Para avanzar necesitas resolver la palabra antes de que el reloj llegue a cero y antes del séptimo error. En este modo no hay pistas. El reloj se pausa cuando abandonas la pantalla o el juego pasa a segundo plano.</p>
+<p>En la web dispones de un intento diario. En las apps puedes desbloquear hasta dos reintentos adicionales completando anuncios recompensados, si están disponibles; al reintentar vuelves al nivel uno. El día se calcula con la fecha local del dispositivo.</p>
+
+<h2>Qué cambia entre web y apps</h2>
+<p>Las versiones comparten el juego, sus palabras y sus reglas. En Android e iOS puedes solicitar una pista en una partida por temáticas: debes completar un anuncio recompensado y se descubre una letra pendiente. Estas pistas y los reintentos con anuncio no están habilitados en la web.</p>
+<p>Las descargas están disponibles en <a href="https://play.google.com/store/apps/details?id=io.ahorcado.juego" target="_blank" rel="noopener noreferrer">Google Play para Android</a> y <a href="https://apps.apple.com/app/id6832989586" target="_blank" rel="noopener noreferrer">App Store para iOS</a>. Las estadísticas de la web y de cada app se guardan por separado.</p>
+
+<h2>Dudas habituales</h2>
+<details><summary>¿Hay que crear una cuenta?</summary><p>No. Puedes elegir una temática y jugar directamente en el navegador o en la app.</p></details>
+<details><summary>¿Los errores se acumulan entre palabras?</summary><p>No. Cada palabra empieza con siete intentos. La puntuación y la racha pueden continuar, pero el contador de errores se reinicia.</p></details>
+<details><summary>¿Por qué no puedo repetir el contrarreloj en la web?</summary><p>El intento se registra en el almacenamiento local de ese navegador. Si ya lo has utilizado, espera al siguiente día. Los reintentos con anuncio pertenecen a las apps.</p></details>
+<div class="site-actions"><a class="site-button primary" href="/tematicas/">Elegir una temática</a><a class="site-button secondary" href="/estrategias.html">Ver estrategias</a></div>
+</main>
+    <footer class="site-footer"><a href="/">Inicio</a><a href="/sobre-el-juego.html">Sobre el juego y contacto</a><a href="/politica-privacidad.html">Privacidad</a><a href="/terminos-y-condiciones/">Condiciones</a></footer>
+  </div></body>
 </html>
