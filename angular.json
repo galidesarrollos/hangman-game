@@ -42,7 +42,7 @@
                 "output": "./"
               },
               {
-                "glob": "{como-jugar,politica-privacidad}.html",
+                "glob": "politica-privacidad.html",
                 "input": "src",
                 "output": "./"
               }

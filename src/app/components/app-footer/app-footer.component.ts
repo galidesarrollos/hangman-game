@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WebAdsService } from '../../services/web-ads.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-footer',
@@ -12,4 +13,5 @@ import { WebAdsService } from '../../services/web-ads.service';
 })
 export class AppFooterComponent {
   readonly webAds = inject(WebAdsService);
+  readonly isNative = Capacitor.isNativePlatform();
 }

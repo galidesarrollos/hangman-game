@@ -1,4 +1,9 @@
 <footer>
+  <ng-container *ngIf="!isNative">
+    <a href="/como-jugar.html">Cómo jugar</a>
+    <a href="/estrategias.html">Estrategias</a>
+    <a href="/sobre-el-juego.html">Sobre el juego</a>
+  </ng-container>
   <a routerLink="/terminos-y-condiciones">Términos y condiciones</a>
   <a routerLink="/politica-privacidad">Política de privacidad</a>
   <button *ngIf="webAds.enabled" type="button" (click)="webAds.openPrivacyOptions()">Privacidad y anuncios</button>

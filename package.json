@@ -8,6 +8,9 @@
     "start": "ng serve",
     "build": "ng build",
     "build:pages": "ng build --configuration production --output-path docs --base-href / && node scripts/prepare-pages.cjs",
+    "build:web:preview": "ng build --configuration production --output-path .tmp/web-preview --base-href / && node scripts/prepare-pages.cjs --output .tmp/web-preview",
+    "preview:web": "node scripts/preview-web.cjs",
+    "test:web-pages": "node --test scripts/web-pages.test.cjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
@@ -68,6 +71,7 @@
     "karma-coverage": "~2.2.1",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "sass": "1.90.0",
     "typescript": "~5.9.3"
   },
   "description": "An Ionic project"

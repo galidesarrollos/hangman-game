@@ -6,13 +6,17 @@ import { GameComponent } from './components/game/game.component';
 import { TermsComponent } from './components/terms/terms.component';
 import { PrivacyComponent } from './components/privacy/privacy.component';
 import { ThemeSelectorComponent } from './components/theme-selector/theme-selector.component';
+import { Capacitor } from '@capacitor/core';
 
 
-const routes: Routes = [
+export const APP_ROUTES: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    canMatch: [() => Capacitor.isNativePlatform()],
     component: StartComponent
   },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./components/web-home/web-home.component').then(module => module.WebHomeComponent) },
   { path: 'level/:theme', component: LevelComponent },
   { path: 'tematicas', component: ThemeSelectorComponent },
   { path: 'game/:theme/:level', component: GameComponent },
@@ -20,12 +24,12 @@ const routes: Routes = [
   { path: 'contrarreloj', component: GameComponent },
   { path: 'terminos-y-condiciones', component: TermsComponent },
   { path: 'politica-privacidad', component: PrivacyComponent },
-  { path: '**', redirectTo: '' }
+  { path: '**', loadComponent: () => import('./components/not-found/not-found.component').then(module => module.NotFoundComponent) }
 ];
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes)
+    RouterModule.forRoot(APP_ROUTES)
   ],
   exports: [RouterModule]
 })

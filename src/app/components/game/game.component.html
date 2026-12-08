@@ -7,7 +7,7 @@
         <span>NIVEL {{ timeTrialLevel }} / 5</span>
         <strong [class.urgent]="remainingSeconds <= 10"><ion-icon name="timer-outline" aria-hidden="true"></ion-icon>{{ remainingSeconds }} s</strong>
       </div>
-      <div class="game-controls" *ngIf="!isTimeTrial">
+      <div class="game-controls" *ngIf="!isTimeTrial && platform.is('hybrid')">
         <button type="button" class="game-hint-button" [class.last-attempt]="pistaEnUltimoIntento" (click)="confirmarPista()" [disabled]="!puedePedirPista" aria-label="Pista (requiere ver un anuncio)">
           <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
           <span>PISTA</span>
