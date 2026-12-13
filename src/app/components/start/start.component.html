@@ -9,23 +9,22 @@
     <button type="button" class="start-profile" (click)="openUserSettings()" aria-label="Ver estadísticas y ajustes"><ion-icon name="person-outline" aria-hidden="true"></ion-icon></button>
   </div>
   <main class="start-shell" [class.native-shell]="platform.is('hybrid')">
-    <section class="hero" aria-label="Partida por temáticas">
-      <div class="hero-content">
-        <img class="hangman-art" src="assets/home-hangman.svg" alt="" aria-hidden="true">
-        <button type="button" class="hero-action" (click)="openThemeSelector()">Elegir temática <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></button>
-      </div>
-    </section>
+    <div class="hero">
+      <img class="hangman-art" src="assets/home-hangman.svg" alt="" aria-hidden="true">
+    </div>
 
-    <div class="daily-divider"><span>O TAMBIÉN</span></div>
-    <button type="button" class="daily-challenge" [class.available]="timeTrialAvailable" [class.completed]="!timeTrialAvailable" (click)="startTimeTrial()" [disabled]="!timeTrialAvailable">
-      <span class="daily-icon"><ion-icon name="timer-outline" aria-hidden="true"></ion-icon></span>
-      <span class="daily-copy"><span class="section-kicker">MODO CONTRARRELOJ</span><strong>{{ timeTrialAvailable ? (timeTrialNeedsAd ? 'Ver anuncio para conseguir 1 reintento' : 'Supera 5 niveles antes de que se agote el tiempo') : timeTrialResult === 'won' ? 'Contrarreloj superado hoy' : 'Intentos agotados por hoy' }}</strong></span>
-      <ion-icon class="daily-arrow" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-    </button>
-    <section *ngIf="platform.is('hybrid')" class="play-on-web" aria-labelledby="play-on-web-title">
-      <div><h2 id="play-on-web-title">También puedes jugar desde la web</h2><p>En tu navegador, sin instalar nada. El progreso se guarda por separado.</p></div>
-      <a [href]="platformLinks.web" target="_blank" rel="noopener noreferrer" aria-label="Jugar en la web, abre el navegador externo">Jugar en la web <ion-icon name="open-outline" aria-hidden="true"></ion-icon></a>
-    </section>
+    <div class="start-actions">
+      <button type="button" class="hero-action" (click)="openThemeSelector()">
+        Elegir temática <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <button type="button" class="daily-challenge" [class.available]="timeTrialAvailable" [class.completed]="!timeTrialAvailable" (click)="startTimeTrial()" [disabled]="!timeTrialAvailable">
+        <ion-icon class="daily-icon" name="timer-outline" aria-hidden="true"></ion-icon>
+        <span>{{ timeTrialAvailable ? (timeTrialNeedsAd ? 'Ver anuncio para 1 reintento' : 'Modo contrarreloj') : timeTrialResult === 'won' ? 'Contrarreloj superado hoy' : 'Intentos agotados por hoy' }}</span>
+      </button>
+      <a *ngIf="platform.is('hybrid')" class="play-on-web" [href]="platformLinks.web" target="_blank" rel="noopener noreferrer" aria-label="Jugar en la web, abre el navegador externo">
+        Jugar en la web <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+      </a>
+    </div>
     <div #nativeAdSlot class="native-ad-slot" *ngIf="nativeAdEnabled && !nativeAdFailed" aria-label="Publicidad"></div>
     <app-footer></app-footer>
   </main>
