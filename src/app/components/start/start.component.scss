@@ -8,7 +8,10 @@
 .start-profile { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 1px solid #3d4665; border-radius: 14px; background: #20243b; color: #dce1f5; font-size: 1.4rem; cursor: pointer; }
 .start-profile:hover, .start-profile:focus-visible { border-color: #b5f566; color: #b5f566; outline: none; }
 .start-shell { max-width: 1160px; margin: auto; padding: 0 24px 24px; }
-.start-shell.native-shell { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+.start-shell.native-shell {
+  --start-bottom-inset: max(4px, var(--ion-safe-area-bottom, 0px), env(safe-area-inset-bottom));
+  padding-bottom: var(--start-bottom-inset);
+}
 .start-shell.native-shell app-footer { --app-footer-margin-top: 2px; --app-footer-padding-block: 0; }
 .hero { min-height: 0; display: grid; place-items: center; padding: 14px 0 20px; }
 .eyebrow, .section-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: #b5f566; }
@@ -75,9 +78,13 @@
   .start-brand-row { width: auto; margin-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
   .start-shell { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
   .start-shell:not(.native-shell) { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
-  .native-shell:has(.native-ad-slot) .hangman-art {
-    // Reserve room for the 320px ad, the controls, and the footer on the first screen.
-    width: clamp(88px, calc(100dvh - 720px - var(--ion-safe-area-top, 0px) - env(safe-area-inset-bottom)), min(190px, 48vw));
+  .native-shell:has(.native-ad-slot) {
+    .hero { padding-block: 4px 8px; }
+    .hangman-art {
+      // The header, buttons, 320px ad and footer use about 620px before safe area insets.
+      width: clamp(56px, calc(100dvh - 620px - var(--ion-safe-area-top, 0px) - var(--start-bottom-inset)), min(190px, 48vw));
+      margin: 0;
+    }
   }
   .daily-modal-backdrop { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
   .daily-modal { max-height: 100%; overflow-y: auto; }
@@ -91,13 +98,6 @@
   .overview-stat { min-width: 0; gap: 8px; padding: 11px; }
   .theme-card { min-height: 170px; padding: 12px; }
   .daily-modal { padding: 46px 18px 18px; }
-}
-
-@media (max-height: 780px) and (max-width: 540px) {
-  .native-shell:has(.native-ad-slot) {
-    .hero { padding-block: 4px 8px; }
-    .hangman-art { width: 56px; margin: 0; }
-  }
 }
 
 @media (max-height: 650px) and (max-width: 600px) {
