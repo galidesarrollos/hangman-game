@@ -94,6 +94,7 @@ export class StartComponent implements ViewWillEnter, ViewWillLeave {
         template: NativeAdTemplate.Medium,
         scrollElement: await this.content?.getScrollElement(),
         ...(environment.production ? { adId: this.nativeAdUnitId } : { isTesting: true }),
+        npa: this.admobService.nonPersonalizedAds,
         style: { backgroundColor: '#20243b', cornerRadius: 14, headlineColor: '#ffffff' }
       });
       if (!this.viewActive) {

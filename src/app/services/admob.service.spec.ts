@@ -48,11 +48,11 @@ describe('AdmobService rewarded ads', () => {
     expect(show).toHaveBeenCalledTimes(1);
   }));
 
-  it('uses the iOS rewarded unit on iOS', fakeAsync(() => {
+  it('requests a non-personalized rewarded ad on iOS without tracking authorization', fakeAsync(() => {
     (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
     service.showRewardedVideo();
     flushMicrotasks();
-    expect(prepare).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.rewardedIosAdUnitId }));
+    expect(prepare).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.rewardedIosAdUnitId, npa: true }));
     emit(RewardAdPluginEvents.Dismissed);
   }));
 
@@ -137,14 +137,14 @@ describe('AdmobService rewarded ads', () => {
     expect(remove).toHaveBeenCalledTimes(2);
   }));
 
-  it('uses the iOS interstitial unit on iOS', fakeAsync(() => {
+  it('requests a non-personalized interstitial on iOS without tracking authorization', fakeAsync(() => {
     (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
     const prepareInterstitial = spyOn(AdMobWeb.prototype, 'prepareInterstitial').and.resolveTo({ adUnitId: 'test' });
     spyOn(AdMobWeb.prototype, 'showInterstitial').and.resolveTo();
 
     service.showInterstitial();
     flushMicrotasks();
-    expect(prepareInterstitial).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.interstitialIosAdUnitId }));
+    expect(prepareInterstitial).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.interstitialIosAdUnitId, npa: true }));
 
     const onDismissed = addListener.calls.allArgs().find(args => args[0] === InterstitialAdPluginEvents.Dismissed)?.[1];
     onDismissed();
@@ -219,6 +219,7 @@ describe('AdmobService consent', () => {
 
     finishTracking();
     expect(await starting).toBeTrue();
+    expect(service.nonPersonalizedAds).toBeFalse();
     expect(initializeSdk).toHaveBeenCalledTimes(1);
   });
 
@@ -227,6 +228,7 @@ describe('AdmobService consent', () => {
     trackingStatus.and.resolveTo({ status: 'denied' });
 
     expect(await service.initialize()).toBeTrue();
+    expect(service.nonPersonalizedAds).toBeTrue();
     expect(requestTracking).not.toHaveBeenCalled();
     expect(initializeSdk).toHaveBeenCalledTimes(1);
   });
@@ -236,17 +238,29 @@ describe('AdmobService consent', () => {
     trackingStatus.and.resolveTo({ status: 'restricted' });
 
     expect(await service.initialize()).toBeTrue();
+    expect(service.nonPersonalizedAds).toBeTrue();
     expect(requestTracking).not.toHaveBeenCalled();
     expect(initializeSdk).toHaveBeenCalledTimes(1);
   });
 
-  it('does not initialize ads if iOS tracking authorization remains undetermined', async () => {
+  it('continues with non-personalized ads if the iOS tracking prompt leaves the status undetermined', async () => {
     (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
-    spyOn(console, 'warn');
 
-    expect(await service.initialize()).toBeFalse();
+    expect(await service.initialize()).toBeTrue();
+    expect(await service.initialize()).toBeTrue();
+    expect(service.nonPersonalizedAds).toBeTrue();
     expect(requestTracking).toHaveBeenCalledTimes(1);
-    expect(initializeSdk).not.toHaveBeenCalled();
+    expect(initializeSdk).toHaveBeenCalledTimes(1);
+  });
+
+  it('continues with non-personalized ads if the iOS tracking request fails', async () => {
+    (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
+    requestTracking.and.rejectWith(new Error('ATT unavailable'));
+
+    expect(await service.initialize()).toBeTrue();
+    expect(service.nonPersonalizedAds).toBeTrue();
+    expect(service.lastAdError).toContain('ATT unavailable');
+    expect(initializeSdk).toHaveBeenCalledTimes(1);
   });
 
   it('shares one iOS tracking request across simultaneous ad initializations', async () => {
@@ -258,14 +272,17 @@ describe('AdmobService consent', () => {
     );
 
     expect(await Promise.all([service.initialize(), service.initialize()])).toEqual([true, true]);
+    expect(service.nonPersonalizedAds).toBeTrue();
     expect(requestTracking).toHaveBeenCalledTimes(1);
     expect(initializeSdk).toHaveBeenCalledTimes(1);
   });
 
   it('does not initialize ads when UMP cannot request them', async () => {
+    (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
     showConsentForm.and.resolveTo({ ...obtained, canRequestAds: false });
 
     expect(await service.initialize()).toBeFalse();
+    expect(trackingStatus).not.toHaveBeenCalled();
     expect(initializeSdk).not.toHaveBeenCalled();
   });
 
@@ -364,14 +381,20 @@ describe('AdmobService consent', () => {
     expect(showBanner).toHaveBeenCalledTimes(1);
   });
 
-  it('uses the iOS banner unit on iOS', async () => {
+  it('requests an iOS banner with the current tracking preference', async () => {
     (Capacitor.getPlatform as jasmine.Spy).and.returnValue('ios');
     trackingStatus.and.resolveTo({ status: 'authorized' });
     requestConsentInfo.and.resolveTo(obtained);
     const showBanner = spyOn(AdMobWeb.prototype, 'showBanner').and.resolveTo();
+    spyOn(AdMobWeb.prototype, 'removeBanner').and.resolveTo();
 
     await service.showBannerBottomCenter();
+    expect(showBanner).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.bannerIosAdUnitId, npa: false }));
 
-    expect(showBanner).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.bannerIosAdUnitId }));
+    await service.hideBannerForNativeAd('start-screen');
+    trackingStatus.and.resolveTo({ status: 'denied' });
+    await service.restoreBanner('start-screen');
+
+    expect(showBanner).toHaveBeenCalledWith(jasmine.objectContaining({ adId: environment.bannerIosAdUnitId, npa: true }));
   });
 });

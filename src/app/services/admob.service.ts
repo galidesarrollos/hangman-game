@@ -13,7 +13,9 @@ export class AdmobService {
     return Capacitor.getPlatform() === 'ios' ? environment.interstitialIosAdUnitId : environment.interstitialAndroidAdUnitId;
   }
   private initialization?: Promise<void>;
-  private trackingAuthorization?: Promise<boolean>;
+  private trackingAuthorization?: Promise<void>;
+  private trackingPromptRequested = false;
+  private trackingAuthorized = false;
   private consentRequest?: Promise<AdmobConsentInfo | null>;
   private consentPending = false;
   private consentRetryAfter = Number.POSITIVE_INFINITY;
@@ -30,6 +32,10 @@ export class AdmobService {
   private readonly nativeAdOwners = new Set<string>();
   private retryTimer?: ReturnType<typeof setTimeout>;
   private retryDelay = 60000;
+
+  get nonPersonalizedAds(): boolean {
+    return Capacitor.getPlatform() === 'ios' && !this.trackingAuthorized;
+  }
 
   async initialize(showConsentForm = true): Promise<boolean> {
     if (!Capacitor.isNativePlatform() || this.privacyOptionsOpen) return false;
@@ -48,33 +54,30 @@ export class AdmobService {
       });
       return false;
     }
-    if (!await this.requestTrackingAuthorization()) return false;
+    await this.updateTrackingAuthorization();
+    if (this.privacyOptionsOpen || !this.latestConsentInfo?.canRequestAds) return false;
     await this.initializeSdk();
     return true;
   }
 
-  private requestTrackingAuthorization(): Promise<boolean> {
-    if (Capacitor.getPlatform() !== 'ios') return Promise.resolve(true);
+  private updateTrackingAuthorization(): Promise<void> {
+    if (Capacitor.getPlatform() !== 'ios') return Promise.resolve();
     if (!this.trackingAuthorization) {
       this.trackingAuthorization = (async () => {
-        const { status } = await AdMob.trackingAuthorizationStatus();
-        if (status !== 'notDetermined') return true;
-
-        // Let the UMP consent form finish dismissing before presenting the iOS system prompt.
-        await new Promise(resolve => setTimeout(resolve, 350));
-        await AdMob.requestTrackingAuthorization();
-        const result = await AdMob.trackingAuthorizationStatus();
-        if (result.status === 'notDetermined') {
-          this.recordAdError('ATT', 'No se ha podido mostrar la solicitud de seguimiento');
-          return false;
+        let { status } = await AdMob.trackingAuthorizationStatus();
+        if (status === 'notDetermined' && !this.trackingPromptRequested) {
+          this.trackingPromptRequested = true;
+          // Let the UMP consent form finish dismissing before presenting the iOS system prompt.
+          await new Promise(resolve => setTimeout(resolve, 350));
+          await AdMob.requestTrackingAuthorization();
+          ({ status } = await AdMob.trackingAuthorizationStatus());
         }
-        return true;
+        this.trackingAuthorized = status === 'authorized';
       })().catch(error => {
+        this.trackingAuthorized = false;
         this.recordAdError('ATT', error);
-        return false;
-      }).then(ready => {
-        if (!ready) this.trackingAuthorization = undefined;
-        return ready;
+      }).finally(() => {
+        this.trackingAuthorization = undefined;
       });
     }
     return this.trackingAuthorization;
@@ -187,7 +190,8 @@ export class AdmobService {
             adId: this.bannerId,
             adSize: BannerAdSize.BANNER,
             position: BannerAdPosition.BOTTOM_CENTER,
-            isTesting: false
+            isTesting: false,
+            npa: this.nonPersonalizedAds
           });
         } catch (error) {
           this.bannerVisible = false;
@@ -244,6 +248,7 @@ export class AdmobService {
       await AdMob.prepareInterstitial({
         adId: this.interstitialId,
         isTesting: false,
+        npa: this.nonPersonalizedAds
       });
       await AdMob.showInterstitial();
       await dismissed;
@@ -286,7 +291,7 @@ export class AdmobService {
       }));
       listeners.push(await AdMob.addListener(RewardAdPluginEvents.FailedToShow, () => finish(false)));
 
-      await AdMob.prepareRewardVideoAd({ adId, isTesting: false });
+      await AdMob.prepareRewardVideoAd({ adId, isTesting: false, npa: this.nonPersonalizedAds });
       void AdMob.showRewardVideoAd().then(
         reward => { rewardEarned ||= reward.amount > 0; },
         error => {

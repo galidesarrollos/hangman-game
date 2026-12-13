@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { NativeAdFeed } from '@capacitor-community/admob';
 import { IonicModule, IonRouterOutlet, ModalController, Platform } from '@ionic/angular';
 import { AdmobService } from '../../services/admob.service';
 import { AudioService } from '../../services/audio.service';
@@ -12,8 +13,8 @@ describe('StartComponent', () => {
   const stats = jasmine.createSpyObj('StatsService', ['getStats', 'getTimeTrialAttempts', 'getTimeTrialResult', 'getTimeTrialRetriesUnlocked', 'unlockTimeTrialRetry']);
   const platform = jasmine.createSpyObj<Platform>('Platform', ['is']);
   const admob = jasmine.createSpyObj<AdmobService>('AdmobService', [
-    'hideBannerForNativeAd', 'restoreBanner', 'showBannerBottomCenter', 'showRewardedVideo'
-  ]);
+    'hideBannerForNativeAd', 'restoreBanner', 'showBannerBottomCenter', 'showRewardedVideo', 'initialize'
+  ], { nonPersonalizedAds: true });
 
   beforeEach(async () => {
     localStorage.clear();
@@ -31,6 +32,7 @@ describe('StartComponent', () => {
     admob.showBannerBottomCenter.calls.reset();
     admob.hideBannerForNativeAd.and.resolveTo();
     admob.restoreBanner.and.resolveTo();
+    admob.initialize.and.resolveTo(true);
     await TestBed.configureTestingModule({
       imports: [StartComponent, IonicModule.forRoot()],
       providers: [
@@ -64,6 +66,19 @@ describe('StartComponent', () => {
 
     await fixture.componentInstance.ionViewWillLeave();
     expect(admob.restoreBanner).toHaveBeenCalledOnceWith('start-screen');
+  });
+
+  it('requests a non-personalized native ad when required by AdMobService', async () => {
+    platform.is.and.returnValue(true);
+    fixture.destroy();
+    fixture = TestBed.createComponent(StartComponent);
+    const feed = jasmine.createSpyObj<NativeAdFeed>('NativeAdFeed', ['addListener', 'destroy']);
+    const createFeed = spyOn(NativeAdFeed, 'create').and.resolveTo(feed);
+
+    await fixture.componentInstance.ionViewWillEnter();
+
+    expect(createFeed).toHaveBeenCalledOnceWith(jasmine.objectContaining({ feedId: 'start-screen', npa: true }));
+    await fixture.componentInstance.ionViewWillLeave();
   });
 
   it('shows the time trial when no attempt has been used today', async () => {
