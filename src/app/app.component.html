@@ -1,3 +1,22 @@
 <ion-app>
-  <ion-router-outlet id="main-content"></ion-router-outlet>
+  @if (gameReady()) {
+    <ion-router-outlet id="main-content" [hidden]="updateRequired()"></ion-router-outlet>
+  } @else if (!updateRequired()) {
+    <div class="update-check" role="status">
+      <ion-spinner aria-hidden="true"></ion-spinner>
+      <span>Buscando actualizaciones…</span>
+    </div>
+  }
+  @if (updateRequired()) {
+    <ion-modal class="update-dialog" [isOpen]="true" [canDismiss]="false" [backdropDismiss]="false"
+      aria-labelledby="update-title" aria-describedby="update-message">
+      <ng-template>
+        <div class="update-card">
+          <h1 id="update-title">Actualización necesaria</h1>
+          <p id="update-message">Hay una nueva versión disponible. Actualiza la aplicación para seguir jugando.</p>
+          <ion-button [href]="storeUrl" target="_blank" rel="noopener">Abrir App Store</ion-button>
+        </div>
+      </ng-template>
+    </ion-modal>
+  }
 </ion-app>

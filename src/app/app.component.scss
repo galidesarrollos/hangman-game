@@ -1,1 +1,40 @@
 /* Google AdSense provides the web consent dialog through its published CMP message. */
+ion-router-outlet[hidden] {
+  display: none;
+}
+
+.update-check {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  background: #101322;
+  color: #dce1f5;
+}
+
+.update-dialog {
+  --width: calc(100% - 32px);
+  --max-width: 400px;
+  --height: auto;
+  --border-radius: 16px;
+  --background: #20243b;
+  --backdrop-opacity: 1;
+}
+
+.update-card {
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+}
+
+.update-card h1 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.update-card p {
+  margin: 0 0 20px;
+  color: #dce1f5;
+  line-height: 1.5;
+}
